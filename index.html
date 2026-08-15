@@ -36,17 +36,6 @@
         <path d="M3 20c.4-3.4 2.6-5.4 5.5-5.4S13.6 16.6 14 20"/>
         <path d="M15 15.2c2.3.2 4 1.9 4.4 4.8"/>
       </symbol>
-      <!-- Íconos de Accesos Rápidos -->
-      <symbol id="ic-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon>
-        <line x1="9" y1="3" x2="9" y2="18"></line>
-        <line x1="15" y1="6" x2="15" y2="21"></line>
-      </symbol>
-      <symbol id="ic-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-        <polyline points="15 3 21 3 21 9"></polyline>
-        <line x1="10" y1="14" x2="21" y2="3"></line>
-      </symbol>
     </defs>
   </svg>
 
@@ -71,46 +60,27 @@
       <div class="live-text" id="liveContent">Calculando horario...</div>
     </section>
 
-    <!-- Botonera de Accesos Directos Universitarios -->
-    <section class="links-box">
-      <div class="links-title">🔗 Accesos directos</div>
-      <div class="links-grid">
-        <a href="https://plan-estudios-unpsjb.vercel.app/" target="_blank" rel="noopener noreferrer" class="link-card link-plan">
-          <div class="link-icon-wrap">
-            <svg><use href="#ic-map"/></svg>
+    <!-- Menú de Accesos Modulares -->
+    <section class="menu-hub">
+      <div class="menu-hub-title">📌 Secciones y Herramientas</div>
+      <div class="menu-grid">
+        <a href="parciales.html" class="menu-card menu-parciales">
+          <div class="menu-icon">📝</div>
+          <div class="menu-info">
+            <span class="menu-name">Parciales y Fechas</span>
+            <span class="menu-desc">Fechas clave y cuenta regresiva</span>
           </div>
-          <div class="link-info">
-            <span class="link-name">Plan de Estudios</span>
-            <span class="link-sub">UNPSJB · Medicina</span>
-          </div>
-          <span class="link-arrow">↗</span>
+          <span class="menu-arrow">→</span>
         </a>
-      </div>
-    </section>
 
-    <!-- Gestor de Parciales -->
-    <section class="parciales-box">
-      <div class="parciales-head" id="parcialesHead">
-        <div class="parciales-head-left">
-          <span class="chev">▸</span>
-          <span>📝 Parciales y Fechas Clave</span>
-        </div>
-        <button class="btn-mini" id="btnToggleExamForm">+ Agregar</button>
-      </div>
-      <div class="parciales-body">
-        <form class="parcial-form" id="examForm">
-          <div class="form-title" id="formTitle">Nuevo Parcial / Entrega</div>
-          <input type="hidden" id="editExamId">
-          <div class="form-row">
-            <input type="text" id="examNameInput" class="form-input" placeholder="Ej: 1° Parcial Anatomía II" required>
-            <input type="date" id="examDateInput" class="form-input" required>
+        <a href="recursos.html" class="menu-card menu-recursos">
+          <div class="menu-icon">📚</div>
+          <div class="menu-info">
+            <span class="menu-name">Biblioteca y Enlaces</span>
+            <span class="menu-desc">Plan de estudio, atlas y webs útiles</span>
           </div>
-          <div class="form-actions">
-            <button type="button" class="btn-sub" id="btnCancelExam">Cancelar</button>
-            <button type="submit" class="btn-mini" style="padding:6px 14px;">Guardar</button>
-          </div>
-        </form>
-        <div class="exam-list" id="examList"></div>
+          <span class="menu-arrow">→</span>
+        </a>
       </div>
     </section>
 

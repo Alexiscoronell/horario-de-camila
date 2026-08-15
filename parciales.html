@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+  <title>Parciales · Medicina</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="parciales.js" defer></script>
+</head>
+<body>
+
+  <div class="wrap">
+    <!-- Barra Superior con Botón Volver -->
+    <header class="header">
+      <div class="header-top">
+        <a href="index.html" class="btn-back">← Volver al horario</a>
+        <div class="toggle" id="themeToggle">
+          <button id="btnLight" class="active" data-mode="light">☀</button>
+          <button id="btnDark" data-mode="dark">☾</button>
+        </div>
+      </div>
+      <h1>📝 Fechas de Parciales</h1>
+      <div class="subtitle">Gestor de exámenes, recuperatorios y entregas</div>
+    </header>
+
+    <!-- Contenedor Principal de Parciales -->
+    <section class="parciales-box" style="animation:none;">
+      <div class="parciales-head">
+        <span style="font-weight:800;">Tus Exámenes</span>
+        <button class="btn-mini" id="btnToggleExamForm">+ Agregar Parcial</button>
+      </div>
+      <div class="parciales-body">
+        <!-- Formulario -->
+        <form class="parcial-form" id="examForm">
+          <div class="form-title" id="formTitle">Nuevo Parcial / Entrega</div>
+          <input type="hidden" id="editExamId">
+          <div class="form-row">
+            <input type="text" id="examNameInput" class="form-input" placeholder="Ej: 1° Parcial Anatomía II" required>
+            <input type="date" id="examDateInput" class="form-input" required>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn-sub" id="btnCancelExam">Cancelar</button>
+            <button type="submit" class="btn-mini" style="padding:6px 14px;">Guardar</button>
+          </div>
+        </form>
+
+        <!-- Lista -->
+        <div class="exam-list" id="examList"></div>
+      </div>
+    </section>
+
+    <footer class="tip">💡 Las fechas se guardan automáticamente en tu dispositivo</footer>
+  </div>
+
+</body>
+</html>

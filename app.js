@@ -1,6 +1,3 @@
-// ==========================================
-// 1. CONFIGURACIÓN Y MODELO DE DATOS
-// ==========================================
 const ICONS = {
   anatomia: 'ic-heart',
   biofisica: 'ic-atom',
@@ -36,15 +33,9 @@ const MIERCOLES_OPTS = [
   { key: 'embrio', subj: 'histo', code: 'Embriología II', time: '12:00 – 14:00', room: 'Aula 200', prof: 'Bioq. Andrea Abalos', extra: 'Comisión 1', label: 'Semana de Embriología' }
 ];
 
-const LOCAL_STORAGE_KEY = 'horario_medicina_parciales';
-const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 const DAYS_OF_WEEK = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+let miercolesSelected = localStorage.getItem('miercoles_rotacion') || 'histo';
 
-let miercolesSelected = 'histo';
-
-// ==========================================
-// 2. HELPERS DE INTERFAZ Y TIEMPO
-// ==========================================
 function getTodayName() {
   return DAYS_OF_WEEK[new Date().getDay()];
 }
@@ -54,12 +45,7 @@ function parseMinutes(timeStr) {
   if (parts.length !== 2) return null;
   const [h1, m1] = parts[0].split(':').map(Number);
   const [h2, m2] = parts[1].split(':').map(Number);
-  return {
-    start: h1 * 60 + m1,
-    end: h2 * 60 + m2,
-    startStr: parts[0],
-    endStr: parts[1]
-  };
+  return { start: h1 * 60 + m1, end: h2 * 60 + m2, startStr: parts[0], endStr: parts[1] };
 }
 
 function buildSubjCard(it) {
@@ -67,9 +53,7 @@ function buildSubjCard(it) {
   div.className = `subj c-${it.subj}`;
   div.innerHTML = `
     <summary>
-      <span class="icon-wrap">
-        <svg><use href="#${ICONS[it.subj]}"/></svg>
-      </span>
+      <span class="icon-wrap"><svg><use href="#${ICONS[it.subj]}"/></svg></span>
       <span class="subj-head">
         <div class="subj-name">${it.code}</div>
         <div class="subj-time">${it.time}</div>
@@ -85,9 +69,6 @@ function buildSubjCard(it) {
   return div;
 }
 
-// ==========================================
-// 3. RENDERIZADO DEL HORARIO
-// ==========================================
 function renderDays() {
   const dayContainer = document.getElementById('days');
   const todayName = getTodayName();
@@ -99,7 +80,7 @@ function renderDays() {
     det.className = 'day';
 
     const isToday = day === todayName;
-    det.open = isToday; // Auto-despliega solo el día actual
+    det.open = isToday;
 
     const items = raw && raw.alterna ? [MIERCOLES_OPTS.find(o => o.key === miercolesSelected)] : raw;
     const count = raw && raw.alterna ? 1 : items.length;
@@ -129,6 +110,7 @@ function renderDays() {
         b.addEventListener('click', (e) => {
           e.stopPropagation();
           miercolesSelected = b.dataset.key;
+          localStorage.setItem('miercoles_rotacion', miercolesSelected);
           renderDays();
           updateLiveStatus();
         });
@@ -145,9 +127,6 @@ function renderDays() {
   });
 }
 
-// ==========================================
-// 4. WIDGET EN VIVO
-// ==========================================
 function updateLiveStatus() {
   const dot = document.getElementById('liveDot');
   const content = document.getElementById('liveContent');
@@ -201,133 +180,28 @@ function updateLiveStatus() {
   }
 }
 
-// ==========================================
-// 5. GESTOR CRUD DE PARCIALES
-// ==========================================
-function getExams() {
-  try {
-    return JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY)) || [
-      { id: 1, name: "1° Parcial Anatomía II", date: "2026-09-28" }
-    ];
-  } catch (e) { return []; }
-}
-
-function saveExams(exams) {
-  localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(exams));
-  renderExams();
-}
-
-function renderExams() {
-  const examListEl = document.getElementById('examList');
-  const exams = getExams();
-  exams.sort((a, b) => new Date(a.date) - new Date(b.date));
-
-  if (exams.length === 0) {
-    examListEl.innerHTML = '<div class="empty-exams">// no hay parciales cargados</div>';
-    return;
-  }
-
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-
-  examListEl.innerHTML = exams.map(ex => {
-    const [y, m, d] = ex.date.split('-').map(Number);
-    const target = new Date(y, m - 1, d);
-    target.setHours(0, 0, 0, 0);
-
-    const diffDays = Math.round((target.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
-
-    let badgeHtml = '';
-    if (diffDays === 0) badgeHtml = `<span class="exam-badge badge-today">¡Es hoy!</span>`;
-    else if (diffDays === 1) badgeHtml = `<span class="exam-badge badge-soon">¡Mañana!</span>`;
-    else if (diffDays > 1) badgeHtml = `<span class="exam-badge badge-soon">Faltan ${diffDays} días</span>`;
-    else badgeHtml = `<span class="exam-badge badge-past">Rendido</span>`;
-
-    const formattedDate = `${d} de ${MONTHS[m - 1]}`;
-
-    return `
-      <div class="exam-card">
-        <div class="exam-info">
-          <div class="exam-name">${ex.name}</div>
-          <div class="exam-date">📅 ${formattedDate}</div>
-        </div>
-        ${badgeHtml}
-        <div class="exam-btns">
-          <button class="btn-icon" title="Editar" onclick="onEditExam(${ex.id})">✏️</button>
-          <button class="btn-icon" title="Borrar" onclick="onDeleteExam(${ex.id})">🗑️</button>
-        </div>
-      </div>
-    `;
-  }).join('');
-}
-
-window.onDeleteExam = function(id) {
-  if (confirm('¿Eliminar este parcial?')) {
-    saveExams(getExams().filter(x => x.id != id));
-  }
-};
-
-window.onEditExam = function(id) {
-  const ex = getExams().find(x => x.id == id);
-  if (!ex) return;
-  document.getElementById('editExamId').value = ex.id;
-  document.getElementById('examNameInput').value = ex.name;
-  document.getElementById('examDateInput').value = ex.date;
-  document.getElementById('formTitle').textContent = 'Editar Parcial';
-  document.getElementById('examForm').classList.add('open');
-};
-
-// ==========================================
-// 6. EVENTOS E INICIALIZACIÓN
-// ==========================================
-function setupEventListeners() {
-  const examForm = document.getElementById('examForm');
-  const btnToggleForm = document.getElementById('btnToggleExamForm');
-  const btnCancel = document.getElementById('btnCancelExam');
+// Persistencia de tema
+function initTheme() {
+  const saved = localStorage.getItem('app_theme') || 'light';
+  document.documentElement.setAttribute('data-theme', saved);
   const btnLight = document.getElementById('btnLight');
   const btnDark = document.getElementById('btnDark');
 
-  btnToggleForm.addEventListener('click', () => {
-    document.getElementById('editExamId').value = '';
-    document.getElementById('examNameInput').value = '';
-    document.getElementById('examDateInput').value = '';
-    document.getElementById('formTitle').textContent = 'Nuevo Parcial / Entrega';
-    examForm.classList.toggle('open');
-  });
-
-  btnCancel.addEventListener('click', () => examForm.classList.remove('open'));
-
-  examForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const id = document.getElementById('editExamId').value;
-    const name = document.getElementById('examNameInput').value.trim();
-    const date = document.getElementById('examDateInput').value;
-    if (!name || !date) return;
-
-    let exams = getExams();
-    if (id) {
-      exams = exams.map(x => x.id == id ? { ...x, name, date } : x);
-    } else {
-      exams.push({ id: Date.now(), name, date });
-    }
-    saveExams(exams);
-    examForm.classList.remove('open');
-  });
-
   function setTheme(mode) {
     document.documentElement.setAttribute('data-theme', mode);
+    localStorage.setItem('app_theme', mode);
     btnLight.classList.toggle('active', mode === 'light');
     btnDark.classList.toggle('active', mode === 'dark');
   }
 
+  setTheme(saved);
   btnLight.addEventListener('click', () => setTheme('light'));
   btnDark.addEventListener('click', () => setTheme('dark'));
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  initTheme();
   renderDays();
   updateLiveStatus();
-  renderExams();
-  setupEventListeners();
   setInterval(updateLiveStatus, 30000);
 });
