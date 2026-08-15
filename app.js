@@ -180,6 +180,63 @@ function updateLiveStatus() {
   }
 }
 
+// ==========================================
+// FUNCIONES DE BACKUP (EXPORTAR / IMPORTAR)
+// ==========================================
+function setupBackupHandlers() {
+  const btnExport = document.getElementById('btnExportBackup');
+  const btnImport = document.getElementById('btnImportBackup');
+  const fileInput = document.getElementById('backupFileInput');
+
+  if (btnExport) {
+    btnExport.addEventListener('click', () => {
+      const backupData = {
+        parciales: JSON.parse(localStorage.getItem('horario_medicina_parciales') || '[]'),
+        recursos: JSON.parse(localStorage.getItem('recursos_digitales_medicina') || '[]'),
+        rotacion: localStorage.getItem('miercoles_rotacion') || 'histo',
+        tema: localStorage.getItem('app_theme') || 'light',
+        exportDate: new Date().toISOString()
+      };
+
+      const blob = new Blob([JSON.stringify(backupData, null, 2)], { type: 'application/json' });
+      const link = document.createElement('a');
+      const dateStr = new Date().toISOString().slice(0, 10);
+      link.href = URL.createObjectURL(blob);
+      link.download = `backup_medicina_${dateStr}.json`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(link.href);
+    });
+  }
+
+  if (btnImport && fileInput) {
+    btnImport.addEventListener('click', () => fileInput.click());
+
+    fileInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        try {
+          const data = JSON.parse(event.target.result);
+          if (data.parciales) localStorage.setItem('horario_medicina_parciales', JSON.stringify(data.parciales));
+          if (data.recursos) localStorage.setItem('recursos_digitales_medicina', JSON.stringify(data.recursos));
+          if (data.rotacion) localStorage.setItem('miercoles_rotacion', data.rotacion);
+          if (data.tema) localStorage.setItem('app_theme', data.tema);
+
+          alert('✅ ¡Datos restaurados con éxito!');
+          location.reload();
+        } catch (err) {
+          alert('❌ Error: el archivo seleccionado no es válido.');
+        }
+      };
+      reader.readAsText(file);
+    });
+  }
+}
+
 // Persistencia de tema
 function initTheme() {
   const saved = localStorage.getItem('app_theme') || 'light';
@@ -203,5 +260,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initTheme();
   renderDays();
   updateLiveStatus();
+  setupBackupHandlers();
   setInterval(updateLiveStatus, 30000);
 });

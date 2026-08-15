@@ -49,7 +49,7 @@
           <button id="btnDark" data-mode="dark">☾ OSCURO</button>
         </div>
       </div>
-      <h1>Mi horario semanal</h1>
+      <h1>mi carrera</h1>
       <div class="subtitle">2° Cuatrimestre · 2026 · Año I</div>
       <div class="subtitle">Aguilar Camila</div>
     </header>
@@ -60,9 +60,10 @@
       <div class="live-text" id="liveContent">Calculando horario...</div>
     </section>
 
-    <!-- Menú de Accesos Modulares -->
+<!-- Menú de Módulos y Herramientas -->
     <section class="menu-hub">
       <div class="menu-hub-title">📌 Secciones y Herramientas</div>
+      
       <div class="menu-grid">
         <a href="parciales.html" class="menu-card menu-parciales">
           <div class="menu-icon">📝</div>
@@ -81,6 +82,19 @@
           </div>
           <span class="menu-arrow">→</span>
         </a>
+      </div>
+      <hr>
+      <!-- Respaldo integrado adentro -->
+      <div class="backup-box">
+        <div class="backup-info">
+          <span class="backup-title">💾 Respaldo de Datos</span>
+          <span class="backup-desc">Guardá una copia o restaurala en otro celu</span>
+        </div>
+        <div class="backup-actions">
+          <button class="btn-backup" id="btnExportBackup" type="button">📥 Exportar</button>
+          <input type="file" id="backupFileInput" accept=".json" style="display:none">
+          <button class="btn-backup" id="btnImportBackup" type="button">📤 Restaurar</button>
+        </div>
       </div>
     </section>
 

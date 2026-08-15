@@ -315,3 +315,65 @@ details[open] > summary .subj-chev { transform: rotate(90deg); }
 @keyframes expandContent { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes pulseBadge { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
 @keyframes floatCross { 0% { transform: rotate(18deg) translateY(0); } 100% { transform: rotate(26deg) translateY(5px); } }
+
+
+
+
+
+/* -------- Copia de Seguridad Box -------- */
+.backup-box {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.backup-info {
+  flex: 1;
+  min-width: 140px;
+}
+
+.backup-title {
+  display: block;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.backup-desc {
+  display: block;
+  font-size: 10.5px;
+  color: var(--text-dim);
+}
+
+.backup-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.btn-backup {
+  background: var(--panel-2);
+  border: 1.5px solid var(--border);
+  color: var(--text);
+  font-family: 'Quicksand', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 6px 11px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+.btn-backup:active {
+  transform: scale(0.95);
+  background: var(--rose-soft);
+  border-color: var(--rose);
+}
