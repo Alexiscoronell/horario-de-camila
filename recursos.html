@@ -4,13 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
   <title>Biblioteca y Enlaces · Medicina</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <meta name="theme-color" content="#fdf3f7">
   <link rel="stylesheet" href="style.css">
+  <script src="shared.js" defer></script>
   <script src="recursos.js" defer></script>
 </head>
 <body>
-
   <div class="wrap">
-    <!-- Barra Superior con Botón Volver -->
     <header class="header">
       <div class="header-top">
         <a href="index.html" class="btn-back">← Volver al horario</a>
@@ -20,42 +22,35 @@
         </div>
       </div>
       <h1>📚 Biblioteca y Enlaces</h1>
-      <div class="subtitle">Accesos directos a atlas, plataformas y planes de estudio</div>
+      <div class="subtitle">Accesos directos a atlas y planes de estudio</div>
     </header>
 
-    <!-- Contenedor CRUD de Enlaces -->
-    <section class="parciales-box" style="animation:none;">
+    <section class="parciales-box">
       <div class="parciales-head">
-        <span style="font-weight:800;">Tus Páginas Guardadas</span>
+        <span>Páginas Guardadas</span>
         <button class="btn-mini" id="btnToggleRecursoForm">+ Agregar Enlace</button>
       </div>
       <div class="parciales-body">
-        <!-- Formulario Alta / Modificación -->
         <form class="parcial-form" id="recursoForm">
           <div class="form-title" id="recursoFormTitle">Nuevo Enlace</div>
           <input type="hidden" id="editRecursoId">
           <div class="form-row">
-            <input type="text" id="recursoNameInput" class="form-input" placeholder="Nombre (ej: Plan de Estudios UNPSJB)" required>
+            <input type="text" id="recursoNameInput" class="form-input" placeholder="Nombre" required>
           </div>
           <div class="form-row">
-            <input type="url" id="recursoUrlInput" class="form-input" placeholder="https://ejemplo.com" required>
+            <input type="text" id="recursoUrlInput" class="form-input" placeholder="ejemplo.com" required>
           </div>
           <div class="form-row">
-            <input type="text" id="recursoDescInput" class="form-input" placeholder="Descripción breve (opcional, ej: Malla curricular)">
+            <input type="text" id="recursoDescInput" class="form-input" placeholder="Descripción breve">
           </div>
           <div class="form-actions">
             <button type="button" class="btn-sub" id="btnCancelRecurso">Cancelar</button>
             <button type="submit" class="btn-mini" style="padding:6px 14px;">Guardar</button>
           </div>
         </form>
-
-        <!-- Lista de Enlaces Dinámicos -->
         <div class="links-dynamic-list" id="recursosList"></div>
       </div>
     </section>
-
-    <footer class="tip">💡 Tocá cualquier botón para abrir la web en una pestaña nueva</footer>
   </div>
-
 </body>
 </html>

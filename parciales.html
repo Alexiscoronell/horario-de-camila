@@ -4,13 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
   <title>Parciales · Medicina</title>
+  
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <meta name="theme-color" content="#fdf3f7">
+
   <link rel="stylesheet" href="style.css">
+  <script src="shared.js" defer></script>
   <script src="parciales.js" defer></script>
 </head>
 <body>
 
   <div class="wrap">
-    <!-- Barra Superior con Botón Volver -->
+    <!-- Header -->
     <header class="header">
       <div class="header-top">
         <a href="index.html" class="btn-back">← Volver al horario</a>
@@ -20,36 +26,85 @@
         </div>
       </div>
       <h1>📝 Fechas de Parciales</h1>
-      <div class="subtitle">Gestor de exámenes, recuperatorios y entregas</div>
+      <div class="subtitle">Gestor de exámenes, notas y recuperatorios</div>
     </header>
 
-    <!-- Contenedor Principal de Parciales -->
-    <section class="parciales-box" style="animation:none;">
+    <!-- TABS Táctiles -->
+    <section class="tabs-bar">
+      <button class="tab-btn active" id="tabPendientes" type="button">
+        <span class="tab-num" id="countPendientes">0</span>
+        <span class="tab-label">⏳ Pendientes</span>
+      </button>
+
+      <button class="tab-btn" id="tabAprobados" type="button">
+        <span class="tab-num" id="countAprobados" style="color:var(--mint);">0</span>
+        <span class="tab-label">🟢 Aprobados</span>
+      </button>
+
+      <button class="tab-btn" id="tabRecu" type="button">
+        <span class="tab-num" id="countRecus" style="color:var(--rose);">0</span>
+        <span class="tab-label">🟡 Recu / Desapr</span>
+      </button>
+    </section>
+
+    <!-- Parciales Box -->
+    <section class="parciales-box">
       <div class="parciales-head">
-        <span style="font-weight:800;">Tus Exámenes</span>
-        <button class="btn-mini" id="btnToggleExamForm">+ Agregar Parcial</button>
+        <span id="currentViewTitle" style="text-transform:uppercase;">Parciales Pendientes</span>
+        <button class="btn-mini" id="btnToggleExamForm" type="button">+ Parcial</button>
       </div>
+
       <div class="parciales-body">
-        <!-- Formulario -->
+        <!-- 1. Formulario Nuevo Parcial -->
         <form class="parcial-form" id="examForm">
-          <div class="form-title" id="formTitle">Nuevo Parcial / Entrega</div>
+          <div class="form-title" id="formTitle">Nuevo Parcial</div>
           <input type="hidden" id="editExamId">
           <div class="form-row">
-            <input type="text" id="examNameInput" class="form-input" placeholder="Ej: 1° Parcial Anatomía II" required>
+            <input type="text" id="examNameInput" class="form-input" placeholder="Materia (ej: Anatomía II)" required>
+          </div>
+          <div class="form-row">
             <input type="date" id="examDateInput" class="form-input" required>
           </div>
           <div class="form-actions">
             <button type="button" class="btn-sub" id="btnCancelExam">Cancelar</button>
-            <button type="submit" class="btn-mini" style="padding:6px 14px;">Guardar</button>
+            <button type="submit" class="btn-mini" style="padding:6px 14px;">Guardar Parcial</button>
           </div>
         </form>
 
-        <!-- Lista -->
+        <!-- 2. Modal Cargar Nota / Resultado -->
+        <form class="parcial-form" id="gradeForm" style="border-color:var(--mint);">
+          <div class="form-title" id="gradeFormTitle">📝 Cargar Calificación</div>
+          <input type="hidden" id="gradeExamId">
+          
+          <div class="form-row">
+            <select id="gradeStatusInput" class="form-input">
+              <option value="aprobado">🟢 Aprobado</option>
+              <option value="recu">🟡 A Recuperatorio</option>
+              <option value="desaprobado">🔴 Desaprobado Definitivo</option>
+            </select>
+            <input type="text" id="gradeInput" class="form-input" placeholder="Nota (ej: 8, Apto)" required>
+          </div>
+
+          <!-- Extra si va a Recu -->
+          <div id="recuAutoGroup" style="display:none; flex-direction:column; gap:8px; border-top:1px dashed var(--border); padding-top:8px;">
+            <div class="form-title" style="color:var(--peach); font-size:11px;">⚡ Programar Examen Recuperatorio:</div>
+            <div class="form-row">
+              <input type="date" id="autoRecuDateInput" class="form-input">
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn-sub" id="btnCancelGrade">Cancelar</button>
+            <button type="submit" class="btn-mini" style="background:var(--mint); color:#fff;">Confirmar</button>
+          </div>
+        </form>
+
+        <!-- Lista Filtrada -->
         <div class="exam-list" id="examList"></div>
       </div>
     </section>
 
-    <footer class="tip">💡 Las fechas se guardan automáticamente en tu dispositivo</footer>
+    <footer class="tip">💡 Tocá las pestañas para ver tus aprobados y desaprobados</footer>
   </div>
 
 </body>

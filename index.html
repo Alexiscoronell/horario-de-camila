@@ -4,12 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
   <title>Horario · Medicina</title>
+  
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <meta name="theme-color" content="#fdf3f7">
+  
   <link rel="stylesheet" href="style.css">
+  <script src="shared.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
 
-  <!-- Sprite de Íconos SVG -->
+  <!-- Sprite SVG Original -->
   <svg width="0" height="0" style="position:absolute">
     <defs>
       <symbol id="ic-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -60,62 +67,68 @@
       <div class="live-text" id="liveContent">Calculando horario...</div>
     </section>
 
-<!-- Menú de Módulos y Herramientas -->
-    <section class="menu-hub">
-      <div class="menu-hub-title">📌 Secciones y Herramientas</div>
-      
-      <div class="menu-grid">
-        <a href="parciales.html" class="menu-card menu-parciales">
-          <div class="menu-icon">📝</div>
-          <div class="menu-info">
-            <span class="menu-name">Parciales y Fechas</span>
-            <span class="menu-desc">Fechas clave y cuenta regresiva</span>
-          </div>
-          <span class="menu-arrow">→</span>
-        </a>
-
-        <a href="recursos.html" class="menu-card menu-recursos">
-          <div class="menu-icon">📚</div>
-          <div class="menu-info">
-            <span class="menu-name">Biblioteca y Enlaces</span>
-            <span class="menu-desc">Plan de estudio, atlas y webs útiles</span>
-          </div>
-          <span class="menu-arrow">→</span>
-        </a>
-      </div>
-      <hr>
-      <!-- Respaldo integrado adentro -->
-      <div class="backup-box">
-        <div class="backup-info">
-          <span class="backup-title">💾 Respaldo de Datos</span>
-          <span class="backup-desc">Guardá una copia o restaurala en otro celu</span>
-        </div>
-        <div class="backup-actions">
-          <button class="btn-backup" id="btnExportBackup" type="button">📥 Exportar</button>
-          <input type="file" id="backupFileInput" accept=".json" style="display:none">
-          <button class="btn-backup" id="btnImportBackup" type="button">📤 Restaurar</button>
-        </div>
-      </div>
-    </section>
 
     <!-- Nota Informativa -->
     <div class="note">
       <div class="note-title">🔬 Miércoles alternados</div>
-      Los miércoles rotan semana por medio entre <b>Histología (Comisión G)</b> y <b>Embriología (Comisión 1)</b> — nunca se dan el mismo día. Elegí abajo qué semana te toca para verla resaltada.
+      Los miércoles rotan semana por medio entre <b>Histología</b> y <b>Embriología</b>. Elegí tu semana abajo para actualizar el horario.
     </div>
 
-    <!-- Leyenda de Materias -->
+    <!-- Leyenda -->
     <div class="legend">
       <span><i class="sw" style="background:var(--rose)"></i> Anatomía II</span>
       <span><i class="sw" style="background:var(--lav)"></i> Biofísica</span>
-      <span><i class="sw" style="background:var(--mint)"></i> Histología / Embriología</span>
-      <span><i class="sw" style="background:var(--peach)"></i> Ciencias Sociales y Medicina</span>
+      <span><i class="sw" style="background:var(--mint)"></i> Histología / Embrio</span>
+      <span><i class="sw" style="background:var(--peach)"></i> Ciencias Sociales</span>
     </div>
 
-    <!-- Días de la Semana -->
+    <!-- Días -->
     <main id="days"></main>
 
-    <footer class="tip">✨ tocá una materia para ver toda su información — tocá el día para desplegar</footer>
+        <!-- Herramientas y Módulos Plegables -->
+    <details class="tools-drawer">
+      <summary class="tools-summary">
+        <span>📌 Secciones y Herramientas</span>
+        <span class="tools-chev">▾</span>
+      </summary>
+
+      <div class="tools-content">
+        <div class="menu-grid">
+          <a href="parciales.html" class="menu-card menu-parciales">
+            <div class="menu-icon">📝</div>
+            <div class="menu-info">
+              <span class="menu-name">Parciales y Fechas</span>
+              <span class="menu-desc">Control de notas y recuperatorios</span>
+            </div>
+            <span class="menu-arrow">→</span>
+          </a>
+
+          <a href="recursos.html" class="menu-card menu-recursos">
+            <div class="menu-icon">📚</div>
+            <div class="menu-info">
+              <span class="menu-name">Biblioteca y Enlaces</span>
+              <span class="menu-desc">Plan de estudio, atlas y webs</span>
+            </div>
+            <span class="menu-arrow">→</span>
+          </a>
+        </div>
+
+        <!-- Respaldo JSON -->
+        <div class="backup-box">
+          <div class="backup-info">
+            <span class="backup-title">💾 Respaldo de Datos</span>
+            <span class="backup-desc">Guardá o restaurá todo tu historial</span>
+          </div>
+          <div class="backup-actions">
+            <button class="btn-backup" id="btnExportBackup" type="button">📥 Exportar</button>
+            <input type="file" id="backupFileInput" accept=".json" style="display:none">
+            <button class="btn-backup" id="btnImportBackup" type="button">📤 Restaurar</button>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <footer class="tip">✨ tocá una materia para ver su aula — tocá el día para plegar</footer>
   </div>
 
 </body>
