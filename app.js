@@ -15,14 +15,15 @@
       { subj: 'biofisica', code: 'Biofísica (P)', time: '14:00 – 16:00', room: 'Mayor del Anexo', prof: 'Dr. Scholz', extra: null }
     ],
     "Miércoles": { alterna: true },
+
     "Jueves": [
-      { subj: 'sociales', code: 'Ciencias Sociales y Medicina', time: '9:00 – 12:00', room: 'Mayor del Anexo', prof: 'Med. Corchuelo Blasco', extra: null },
+      { subj: 'sociales', code: 'Ciencias Sociales y Medicina(P)', time: '9:00 – 12:00', room: 'Mayor del Anexo', prof: 'Med. Corchuelo Blasco', extra: null },
       { subj: 'biofisica', code: 'Biofísica (T)', time: '12:00 – 14:00', room: 'Mayor del Anexo', prof: 'Dr. Scholz', extra: null }
     ],
     "Viernes": [
-      { subj: 'histo', code: 'Histología y Embriología II (P)', time: '11:00 – 13:00', room: 'Laboratorio', prof: 'Bioq. Andrea Abalos', extra: 'Comisión I' },
-      { subj: 'biofisica', code: 'Biofísica', time: '13:00 – 15:00', room: 'Mayor del Anexo', prof: 'Dr. Scholz', extra: null },
-      { subj: 'sociales', code: 'Ciencias Sociales y Medicina', time: '15:00 – 17:00', room: 'Mayor del Anexo', prof: 'Med. Corchuelo Blasco', extra: null },
+      { subj: 'histo', code: 'Histología y Embriología II (T)', time: '11:00 – 13:00', room: 'Laboratorio', prof: 'Bioq. Andrea Abalos', extra: 'Comisión I' },
+      { subj: 'biofisica', code: 'Biofísica(P)', time: '13:00 – 15:00', room: 'Mayor del Anexo', prof: 'Dr. Scholz', extra: null },
+      { subj: 'sociales', code: 'Ciencias Sociales y Medicina(T)', time: '15:00 – 17:00', room: 'Mayor del Anexo', prof: 'Med. Corchuelo Blasco', extra: null },
       { subj: 'anatomia', code: 'Anatomía II (P)', time: '17:00 – 20:00', room: 'Mayor del Anexo', prof: 'Esp. Francalancia', extra: 'Comisiones A, B y C' }
     ],
     "Sábado": []
@@ -30,7 +31,7 @@
 
   const MIERCOLES_OPTS = [
     { key: 'histo', subj: 'histo', code: 'Histología II (P)', time: '10:00 – 12:00', room: 'Laboratorio', prof: 'Bioq. Andrea Abalos', extra: 'Comisión G', label: 'Semana Histología' },
-    { key: 'embrio', subj: 'histo', code: 'Embriología II', time: '12:00 – 14:00', room: 'Aula 200', prof: 'Bioq. Andrea Abalos', extra: 'Comisión 1', label: 'Semana Embriología' }
+    { key: 'embrio', subj: 'histo', code: 'Embriología II(P)', time: '12:00 – 14:00', room: 'Aula 200', prof: 'Bioq. Andrea Abalos', extra: 'Comisión 1', label: 'Semana Embriología' }
   ];
 
   let miercolesSelected = localStorage.getItem('miercoles_rotacion') || 'histo';
